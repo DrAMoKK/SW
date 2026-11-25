@@ -473,10 +473,49 @@ footer p{margin:4px 0;max-width:70ch}
   </svg>
   <div class="brand-stats" id="brand-stats"></div>
 </div></header>
+<style>
+.mchips{margin:4px 0 2px}
+.mchips .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.mcard{--fc:var(--accent);position:relative;background:var(--surface);border:2px solid var(--fc);border-radius:14px;padding:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 2px 0 var(--line);max-width:460px}
+.mcard header{display:flex;align-items:center;gap:10px;background:var(--fc);color:#fff;padding:9px 12px}
+.mcard h3{margin:0;font-family:var(--display);font-size:1.15rem;line-height:1.1;letter-spacing:.02em}
+.mc-no{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.22);font-family:var(--data);font-weight:700;font-size:.85rem}
+.mc-type{margin:0;padding:6px 12px;font-family:var(--data);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fc);border-bottom:1px solid var(--line);background:var(--sunk)}
+.mc-type span{color:var(--muted);font-weight:600}
+.mc-body{padding:10px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mc-body p{margin:0}
+.mc-prep{font-size:.92rem;background:var(--sunk);border-radius:8px;padding:8px 10px}
+.mc-s{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mc-s li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.mc-s li:last-child{border-bottom:0;padding-bottom:0}
+.mc-w{grid-column:1/3;font-family:var(--data);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.mc-t{font-size:.95rem}
+.mc-vp{align-self:start;white-space:nowrap;font-family:var(--data);font-size:1rem;background:var(--fc);color:#fff;border-radius:6px;padding:1px 8px}
+.mc-k{font-family:var(--data);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--fc)}
+.mc-act{border:1px solid var(--fc);border-radius:8px;padding:8px 10px}
+.mc-act dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.9rem}
+.mc-act dt{font-weight:700;color:var(--muted)}
+.mc-act dd{margin:0}
+.mc-note{font-size:.82rem;color:var(--muted)}
+.mcard footer{display:flex;justify-content:space-between;gap:8px;padding:6px 12px;font-family:var(--data);font-size:.74rem;color:var(--muted);border-top:1px solid var(--line)}
+.mcard.fd-th{--fc:#2F6A4F}.mcard.fd-pf{--fc:#9B2D2D}.mcard.fd-di{--fc:#6B3E8C}.mcard.fd-re{--fc:#2B6690}.mcard.fd-pa{--fc:#9A6A12}
+.mcard.sec{--fc:#4A5560}.mcard.sec.fix{--fc:#1F5E9E}.mcard.twist{--fc:#5B5047}
+.mpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mpick label{display:flex;flex-direction:column;gap:4px;font-family:var(--data);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.mpick select{font:inherit;font-size:1rem;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}
+.mhow{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.mtab{overflow-x:auto}
+.mtab table{border-collapse:collapse;font-size:.85rem;min-width:560px}
+.mtab th,.mtab td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+.mtab thead th{font-family:var(--data);background:var(--sunk)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mcard.fd-th{--fc:#4E9E78}:root:not([data-theme="light"]) .mcard.fd-pf{--fc:#C65454}:root:not([data-theme="light"]) .mcard.fd-di{--fc:#9A6BC0}:root:not([data-theme="light"]) .mcard.fd-re{--fc:#4D8FC2}:root:not([data-theme="light"]) .mcard.fd-pa{--fc:#C08A2A}}
+</style>
 <nav class="tabs" aria-label="Bereiche"><div class="wrap" role="tablist">
   <button class="tab" role="tab" id="t-einheiten" data-tab="einheiten" aria-selected="true">Einheiten</button>
   <button class="tab" role="tab" id="t-armee" data-tab="armee" aria-selected="false">Armee bauen</button>
   <button class="tab" role="tab" id="t-spiel" data-tab="spiel" aria-selected="false">Im Spiel</button>
+  <button class="tab" role="tab" id="t-missionen" data-tab="missionen" aria-selected="false">Missionen</button>
   <button class="tab" role="tab" id="t-stratagems" data-tab="stratagems" aria-selected="false">Stratagems</button>
   <button class="tab" role="tab" id="t-regeln" data-tab="regeln" aria-selected="false">Regeln</button>
   <button class="tab" role="tab" id="t-begriffe" data-tab="begriffe" aria-selected="false">Begriffe</button>
@@ -486,6 +525,7 @@ footer p{margin:4px 0;max-width:70ch}
   <section role="tabpanel" id="p-einheiten" aria-labelledby="t-einheiten"></section>
   <section role="tabpanel" id="p-armee" aria-labelledby="t-armee" hidden></section>
   <section role="tabpanel" id="p-spiel" aria-labelledby="t-spiel" hidden></section>
+  <section role="tabpanel" id="p-missionen" aria-labelledby="t-missionen" hidden></section>
   <section role="tabpanel" id="p-stratagems" aria-labelledby="t-stratagems" hidden></section>
   <section role="tabpanel" id="p-regeln" aria-labelledby="t-regeln" hidden></section>
   <section role="tabpanel" id="p-begriffe" aria-labelledby="t-begriffe" hidden></section>
@@ -3033,14 +3073,267 @@ async function initDb(){
 }
 
 /* =========================================================
+   MISSIONEN · Mission Deck 2026-27 (11. Edition), sinngemäß nach Wahapedia
+   ========================================================= */
+const FDS=[["th","Take and Hold"],["pf","Purge the Foe"],["di","Disruption"],["re","Reconnaissance"],["pa","Priority Assets"]];
+const FDN=Object.fromEntries(FDS);
+const W_ANY="Jede Runde · Ende deines Zuges", W_CMD="Ab Runde 2 · Ende deiner Befehlsphase", W_END="Spielende", W_ANYT="Jede Runde · Ende jedes Zuges", W_OPP="Ende des gegnerischen Zuges", W_R2T="Ab Runde 2 · Ende deines Zuges";
+const OBJ="Missionsziel", NOHOME="(ohne dein Heimatziel)";
+/* p: Primärmissionen. fd = eigene Force Disposition, vs = gegnerische. s = Wertungen [Wann, Bedingung, VP]. r5 = Befehlsphasen-Wertung in Runde 5 am Zugende. act = Aktion */
+const PRIM=[
+ {id:"bdom",name:"Battlefield Dominance",fd:"th",vs:"th",r5:1,s:[
+  ["Runde 1–2 · Ende deines Zuges","Du kontrollierst mehr Missionsziele als der Gegner.","2"],
+  [W_CMD,"Je Missionsziel, das du kontrollierst.","3 je Ziel"],
+  [W_CMD,"Zusätzlich je dieser Ziele (ohne Heimatziel), wenn du auch dein Heimatziel kontrollierst.","+2 je Ziel"]]},
+ {id:"immov",name:"Immovable Object",fd:"th",vs:"pf",s:[
+  [W_ANY,"Du kontrollierst mindestens ein zentrales Missionsziel.","3"],
+  ["Runde 2–4 · Ende deiner Befehlsphase","Je Missionsziel, das du kontrollierst "+NOHOME+".","5 je Ziel"],
+  ["Runde 5 · Ende deines Zuges","Je Missionsziel, das du kontrollierst "+NOHOME+".","5 je Ziel"]]},
+ {id:"detacq",name:"Determined Acquisition",fd:"th",vs:"di",r5:1,s:[
+  [W_ANY,"Je Missionsziel "+NOHOME+", das du jetzt kontrollierst, aber zu Beginn des Zuges nicht kontrolliert hast.","2 je Ziel"],
+  [W_CMD,"Je Missionsziel, das du kontrollierst.","3 je Ziel"],
+  [W_CMD,"Zusätzlich je dieser Ziele, das im gegnerischen Territorium liegt.","+3 je Ziel"]]},
+ {id:"purgesec",name:"Purge and Secure",fd:"th",vs:"re",r5:1,s:[
+  [W_ANY,"Eine feindliche Einheit wurde in diesem Zug von einer deiner Einheiten in Reichweite eines Missionsziels vernichtet, oder eine feindliche Einheit, die den Zug in Reichweite eines Missionsziels begann, wurde vernichtet.","3"],
+  [W_CMD,"Je Missionsziel, das du kontrollierst "+NOHOME+".","4 je Ziel"],
+  [W_R2T,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+", das du zu Beginn des Zuges nicht kontrolliert hast.","3"]]},
+ {id:"inesc",name:"Inescapable Dominion",fd:"th",vs:"pa",r5:1,s:[
+  [W_ANY,"Du kontrollierst drei oder mehr Missionsziele.","4"],
+  [W_CMD,"Du kontrollierst zwei oder mehr Missionsziele.","5"],
+  [W_CMD,"Zusätzlich: Du kontrollierst mehr Missionsziele als der Gegner.","4"],
+  [W_END,"Du kontrollierst das Heimatziel des Gegners.","5"]]},
+
+ {id:"unstop",name:"Unstoppable Force",fd:"pf",vs:"th",r5:1,s:[
+  [W_ANY,"Mindestens eine feindliche Einheit wurde in diesem Zug vernichtet.","3"],
+  [W_CMD,"Je Missionsziel, das du kontrollierst "+NOHOME+".","4 je Ziel"],
+  [W_R2T,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+", das du zu Beginn des Zuges nicht kontrolliert hast.","3"],
+  [W_END,"Du kontrollierst mindestens ein zentrales Missionsziel.","5"]]},
+ {id:"meat",name:"Meatgrinder",fd:"pf",vs:"pf",r5:1,s:[
+  [W_ANY,"Mindestens eine feindliche Einheit wurde in diesem Zug vernichtet.","3"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_R2T,"In diesem Zug wurden mehr feindliche Einheiten vernichtet als eigene im vorigen Zug.","5"],
+  [W_END,"Du kontrollierst das Heimatziel des Gegners.","5"]]},
+ {id:"punish",name:"Punishment",fd:"pf",vs:"di",r5:1,
+  prep:"Zu Beginn deines Zuges: Wähle 1 bis 3 feindliche Einheiten, die in Reichweite von Missionszielen stehen und/oder im vorigen Zug eine deiner Einheiten vernichtet haben. Gibt es keine, wähle eine beliebige feindliche Einheit. Sie sind bis zu deinem nächsten Zug verurteilt.",s:[
+  [W_ANYT,"Mindestens eine verurteilte feindliche Einheit hat in diesem Zug das Spielfeld verlassen.","5"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_CMD,"Zusätzlich: Du kontrollierst mehr Missionsziele als der Gegner.","5"],
+  [W_END,"Du kontrollierst das Heimatziel des Gegners.","8"]]},
+ {id:"consec",name:"Consecrate",fd:"pf",vs:"re",r5:1,
+  prep:"Vernichtet eine deiner Einheiten eine feindliche Einheit, wird sie zur Weihe-Einheit. Am Ende deines Zuges darf jede Weihe-Einheit ein noch nicht geweihtes Missionsziel "+NOHOME+" in ihrer Reichweite weihen: Lege einen deiner Operationsmarker daneben. Danach ist sie keine Weihe-Einheit mehr.",s:[
+  [W_ANY,"Ein oder zwei Missionsziele sind geweiht.","3"],
+  [W_ANY,"Stattdessen: drei oder mehr Missionsziele sind geweiht.","6"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_CMD,"Zusätzlich: Du kontrollierst mehr Missionsziele als der Gegner.","4"],
+  [W_END,"Das Heimatziel des Gegners ist geweiht.","5"]]},
+ {id:"destwrath",name:"Destroyer’s Wrath",fd:"pf",vs:"pa",r5:1,s:[
+  [W_ANY,"Mindestens eine feindliche Einheit wurde in diesem Zug vernichtet.","3"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_CMD,"Zusätzlich: Du kontrollierst mehr Missionsziele als der Gegner.","6"],
+  ["Ende deines Zuges","In diesem Zug wurden mehr feindliche Einheiten vernichtet als eigene im vorigen Zug.","4"]]},
+
+ {id:"deathtrap",name:"Death Trap",fd:"di",vs:"th",r5:1,s:[
+  [W_ANY,"Je Geländebereich, den du in diesem Zug vermint hast.","2 je Bereich"],
+  [W_ANY,"Zusätzlich je dieser Bereiche, der ein Missionsziel ist.","+3 je Bereich"],
+  [W_ANY,"Eine feindliche Einheit, die den Zug in einem verminten Geländebereich begann, wurde vernichtet.","3"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"]],
+  act:["Booby Trap","Deine Schussphase","Eine Einheit in Reichweite eines Missionsziels "+NOHOME+" oder in einem Geländebereich außerhalb deiner Aufstellungszone, der noch nicht vermint ist. Beliebig oft, jede Einheit in einem anderen Bereich.","Sofort","Der Geländebereich ist vermint, lege einen Operationsmarker hinein."]},
+ {id:"delay",name:"Delaying Action",fd:"di",vs:"pf",r5:1,s:[
+  [W_ANY,"Je feindliche Einheit, die in diesem Zug vernichtet wurde.","2 je Einheit"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  ["Ende deines Zuges","Du kontrollierst mindestens ein zentrales Missionsziel und mindestens ein Erweiterungsziel.","3"]]},
+ {id:"outman",name:"Outmanoeuvre",fd:"di",vs:"di",s:[
+  [W_ANY,"Du kontrollierst das Heimatziel des Gegners.","10"],
+  ["Runde 1 · Ende deines Zuges","Je Missionsziel, das du kontrollierst "+NOHOME+".","4 je Ziel"],
+  ["Runde 2–3 · Ende deiner Befehlsphase","Je Missionsziel, das du kontrollierst "+NOHOME+".","5 je Ziel"],
+  ["Ab Runde 4 · Ende deines Zuges","Je Missionsziel, das du kontrollierst "+NOHOME+".","6 je Ziel"]]},
+ {id:"smoke",name:"Smoke and Mirrors",fd:"di",vs:"re",r5:1,s:[
+  [W_ANY,"Je Missionsziel mit deinem Täuschungsmarker.","2 je Ziel"],
+  [W_ANY,"Zusätzlich je dieser Ziele im gegnerischen Territorium.","+2 je Ziel"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_END,"Vier oder mehr Missionsziele tragen deine Täuschung.","10"]],
+  act:["Decoy","Deine Schussphase","Eine Einheit in Reichweite eines Missionsziels "+NOHOME+" ohne Täuschung. Beliebig oft, jede Einheit an einem anderen Ziel.","Ende deines Zuges, wenn die Einheit das Ziel kontrolliert","Das Ziel ist getäuscht, lege einen Operationsmarker daneben."]},
+ {id:"locate",name:"Locate and Deny",fd:"di",vs:"pa",r5:1,
+  prep:"Zu Spielbeginn: Lege je einen deiner Operationsmarker in fünf Geländebereiche außerhalb deiner Aufstellungszone (oder in so viele, wie es gibt).",s:[
+  [W_ANY,"Eine feindliche Einheit, die den Zug in Reichweite eines Missionsziels begann, wurde vernichtet.","4"],
+  [W_ANY,"Nur noch einer deiner Operationsmarker liegt auf dem Feld, eine deiner Einheiten steht in seinem Geländebereich und keine feindliche.","4"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_END,"Wie oben: nur ein Marker übrig, deine Einheit in seinem Bereich, kein Feind.","5"]]},
+
+ {id:"reconsw",name:"Reconnaissance Sweep",fd:"re",vs:"th",r5:1,s:[
+  [W_ANY,"Mindestens drei deiner Einheiten stehen vollständig in drei verschiedenen Spielfeldvierteln, nicht in 6″ zur Mitte.","3"],
+  [W_ANY,"Stattdessen: vier Einheiten in allen vier Vierteln.","6"],
+  [W_ANY,"Je feindliche Einheit, die in diesem Zug vernichtet wurde.","1 je Einheit"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","3"]]},
+ {id:"triang",name:"Triangulation",fd:"re",vs:"pf",r5:1,s:[
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_R2T,"Ein Missionsziel ist trianguliert.","3"],
+  [W_R2T,"Stattdessen: zwei Ziele sind trianguliert.","6"],
+  [W_R2T,"Stattdessen: drei oder mehr Ziele sind trianguliert.","10"],
+  [W_END,"Du kontrollierst vier oder mehr Missionsziele.","10"]],
+  act:["Triangulate","Deine Schussphase, ab Runde 2","Eine Einheit in Reichweite eines Missionsziels "+NOHOME+". 1× pro Zug.","Ende deines Zuges, wenn die Einheit das Ziel kontrolliert","Das Ziel ist trianguliert, lege einen Operationsmarker daneben."]},
+ {id:"surveil",name:"Surveil the Foe",fd:"re",vs:"di",r5:1,
+  prep:"Beendet eine deiner Einheiten eine Bewegung in Reichweite eines Missionsziels mit gegnerischen Operationsmarkern, entferne diese Marker.",s:[
+  [W_ANY,"Mindestens eine feindliche Einheit wurde in diesem Zug ausgespäht (zählt nicht, wenn jede davon an einem Ziel mit Operationsmarkern steht).","4"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_CMD,"Zusätzlich: Du kontrollierst mehr Missionsziele als der Gegner.","4"],
+  ["Ende deines Zuges","Kein Operationsmarker des Gegners liegt auf dem Feld.","5"]],
+  act:["Surveil the Foe","Deine Schussphase","Eine beliebige Einheit. Beliebig oft.","Sofort","Wähle eine sichtbare feindliche Einheit in 18″, die in diesem Zug noch nicht ausgespäht wurde: Sie ist bis Zugende ausgespäht."]},
+ {id:"intel",name:"Gather Intel",fd:"re",vs:"re",r5:1,s:[
+  ["Runde 1 · Ende deines Zuges","Du kontrollierst mindestens ein zentrales Missionsziel.","6"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_R2T,"Je deiner Einheiten, die in diesem Zug Extract Intelligence abgeschlossen hat.","7 je Einheit"],
+  [W_END,"Drei oder mehr deiner Operationsmarker liegen auf dem Feld.","5"],
+  [W_END,"Zusätzlich: einer deiner Marker liegt am Heimatziel des Gegners.","5"]],
+  act:["Extract Intelligence","Deine Schussphase, ab Runde 2","Eine Einheit in Reichweite eines Missionsziels "+NOHOME+", an dem noch keiner deiner Marker liegt. Beliebig oft, jede an einem anderen Ziel.","Ende deines Zuges, wenn die Einheit das Ziel kontrolliert","Lege einen deiner Operationsmarker an dieses Ziel."]},
+ {id:"scour",name:"Search and Scour",fd:"re",vs:"pa",r5:1,s:[
+  [W_ANY,"Du kontrollierst mindestens ein zentrales Missionsziel.","3"],
+  [W_ANY,"Eine feindliche Einheit, die den Zug in einem Geländebereich begann, wurde vernichtet.","2"],
+  [W_CMD,"Je Missionsziel, das du kontrollierst "+NOHOME+".","4 je Ziel"],
+  [W_END,"Keine feindliche Einheit steht vollständig in deinem Territorium.","5"]]},
+
+ {id:"secasset",name:"Secure Asset",fd:"pa",vs:"th",r5:1,s:[
+  [W_ANY,"Eine deiner Einheiten hat in diesem Zug das Objekt gesichert (Aktion).","4"],
+  [W_ANY,"Eine feindliche Einheit, die den Zug in Reichweite eines zentralen Missionsziels begann, wurde vernichtet.","2"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_CMD,"Zusätzlich: Du kontrollierst drei oder mehr Missionsziele.","4"]],
+  act:["Secure Asset","Deine Schussphase","Eine Einheit in Reichweite eines Missionsziels "+NOHOME+". 1× pro Zug.","Ende deines Zuges, wenn die Einheit das Ziel kontrolliert","Die Einheit hat das Objekt gesichert."]},
+ {id:"vital",name:"Vital Link",fd:"pa",vs:"pf",r5:1,s:[
+  [W_ANY,"Du kontrollierst mindestens ein zentrales Missionsziel.","2"],
+  [W_ANY,"Zusätzlich je deiner Operationsmarker an diesen zentralen Zielen.","+1 je Marker"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_CMD,"Zusätzlich: eines davon ist ein zentrales Missionsziel.","+4"],
+  [W_END,"Du kontrollierst das Heimatziel des Gegners.","10"]],
+  act:["Maintain Control","Deine Schussphase","Eine Einheit in Reichweite eines zentralen Missionsziels. 1× pro Zug.","Ende deines Zuges, wenn die Einheit das Ziel kontrolliert","Lege einen deiner Operationsmarker an dieses Ziel."]},
+ {id:"relic",name:"Extract Relic",fd:"pa",vs:"di",r5:1,s:[
+  [W_ANY,"Eine deiner Einheiten hat in diesem Zug einen Sensor Sweep gemacht.","4"],
+  [W_ANY,"Eine feindliche Einheit, die den Zug in Reichweite eines Missionsziels begann, wurde vernichtet.","3"],
+  [W_ANY,"Nur noch ein gegnerischer Operationsmarker liegt auf dem Feld, deine Einheit steht in seinem Geländebereich und keine feindliche.","4"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_END,"Wie oben: nur ein gegnerischer Marker übrig, deine Einheit in seinem Bereich, kein Feind.","5"]],
+  act:["Sensor Sweep","Deine Schussphase","Eine Einheit in Reichweite eines zentralen Missionsziels. 1× pro Zug. Nicht, wenn nur noch ein Operationsmarker auf dem Feld liegt.","Ende deines Zuges, wenn die Einheit das Ziel kontrolliert","Entferne einen Operationsmarker vom Spielfeld."]},
+ {id:"vanguard",name:"Vanguard Operation",fd:"pa",vs:"re",r5:1,s:[
+  [W_ANY,"Eine deiner Einheiten hat in diesem Zug eine Vanguard Operation abgeschlossen.","4"],
+  [W_ANY,"Mindestens eine feindliche Einheit wurde in diesem Zug vernichtet.","2"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"],
+  [W_END,"Du kontrollierst das Heimatziel des Gegners.","10"]],
+  act:["Vanguard Operation","Deine Schussphase","Eine Einheit in einem Geländebereich im gegnerischen Territorium. 1× pro Zug.","Ende deines Zuges, wenn keine feindliche Einheit in diesem Geländebereich ist","Die Einheit hat die Operation abgeschlossen."]},
+ {id:"sabotage",name:"Sabotage",fd:"pa",vs:"pa",r5:1,s:[
+  [W_ANY,"Je deiner Einheiten, die in diesem Zug sabotiert hat.","3 je Einheit"],
+  [W_ANY,"Zusätzlich je dieser Einheiten in Reichweite eines Missionsziels im gegnerischen Territorium.","+2 je Einheit"],
+  [W_CMD,"Du kontrollierst mindestens ein Missionsziel "+NOHOME+".","4"]],
+  act:["Sabotage","Deine Schussphase","Eine Einheit in Reichweite eines Missionsziels "+NOHOME+". Beliebig oft, jede an einem anderen Ziel.","Ende deines Zuges, wenn die Einheit das Ziel kontrolliert","Die Einheit hat sabotiert."]}
+];
+/* Sekundärmissionen. fix = als Fixed wählbar. s = [Wann, Bedingung, VP Tactical, VP Fixed] */
+const SEC=[
+ {id:"noprison",name:"No Prisoners",s:[[W_ANYT,"Je feindliche Einheit, die in diesem Zug vernichtet wurde.","2 je Einheit"]],cap:5},
+ {id:"overwhelm",name:"Overwhelming Force",s:[[W_ANYT,"Je feindliche Einheit, die den Zug in Reichweite eines Missionsziels begann und vernichtet wurde.","3 je Einheit"]],cap:5},
+ {id:"plunder",name:"Plunder",drawn:"Ist bei dir Cleanse aktiv, darfst du eine neue Karte ziehen und diese zurückmischen.",s:[[W_ANY,"Ein Geländebereich wurde in diesem Zug geplündert.","5"]],
+  act:["Plunder","Deine Schussphase","Eine Einheit in einem Geländebereich außerhalb deines Territoriums. 1× pro Zug.","Sofort","Der Geländebereich ist geplündert."]},
+ {id:"display",name:"Display of Might",s:[[W_ANY,"Mehr eigene als feindliche Einheiten stehen vollständig im Niemandsland (ohne Flieger und battle-shocked Einheiten).","2"],[W_OPP,"Gleiche Bedingung am Ende des gegnerischen Zuges.","5"]]},
+ {id:"outflank",name:"Outflank",s:[[W_ANY,"Mindestens eine deiner Einheiten steht in 6″ zu einer Spielfeldkante und nicht in deinem Territorium.","3"],[W_ANY,"Stattdessen: zwei Einheiten in 6″ zu gegenüberliegenden Kanten, mindestens eine davon nicht in deinem Territorium.","5"]]},
+ {id:"beacon",name:"Beacon",drawn:"Wähle eine deiner Einheiten auf dem Feld oder in einem Transporter als Leuchtfeuer. Wird sie vernichtet, kannst du keine neue wählen: Wirf die Karte gegen 1 CP ab.",s:[["Ende des gegnerischen Zuges oder Ende von Runde 5","Das Leuchtfeuer steht auf dem Feld und nicht in deiner Aufstellungszone.","3"],["Ende des gegnerischen Zuges oder Ende von Runde 5","Stattdessen: Es steht nicht in deinem Territorium.","5"]]},
+ {id:"cleanse",name:"Cleanse",drawn:"Ist bei dir Plunder aktiv, darfst du eine neue Karte ziehen und diese zurückmischen.",s:[[W_ANY,"Ein Missionsziel wurde in diesem Zug gereinigt.","2"],[W_ANY,"Stattdessen: zwei oder mehr Ziele wurden gereinigt.","5"]],
+  act:["Cleanse","Deine Schussphase","Eine Einheit in Reichweite eines Missionsziels "+NOHOME+". Beliebig oft, jede an einem anderen Ziel.","Ende deines Zuges, wenn die Einheit das Ziel kontrolliert","Das Ziel ist gereinigt."]},
+ {id:"grievous",name:"A Grievous Blow",fix:1,drawn:"Steht keine feindliche Einheit mit einer Startstärke von 13 oder mehr Modellen auf dem Feld, darfst du die Karte abwerfen und neu ziehen.",s:[[W_ANYT,"Je feindliche Einheit mit Startstärke 13+, die in diesem Zug vernichtet wurde.","5 je Einheit","4 je Einheit"]],cap:5},
+ {id:"stronghold",name:"Defend Stronghold",drawn:"In Runde 1 gezogen: neue Karte ziehen und diese zurückmischen.",s:[["Ab Runde 2 · Ende des gegnerischen Zuges oder Ende von Runde 5","Du kontrollierst dein Heimatziel.","3"],["Ab Runde 2 · Ende des gegnerischen Zuges oder Ende von Runde 5","Zusätzlich: keine feindliche Einheit in deiner Aufstellungszone.","+2"]]},
+ {id:"allfronts",name:"Engage on All Fronts",fix:1,prep:"Präsenz in einem Spielfeldviertel: Mindestens eine deiner Einheiten (kein Flieger, nicht battle-shocked) steht vollständig darin und nicht in 6″ zur Mitte.",s:[[W_ANY,"Präsenz in drei Vierteln.","3","2"],[W_ANY,"Stattdessen: Präsenz in allen vier Vierteln.","5","4"]]},
+ {id:"nomans",name:"Secure No Man’s Land",s:[[W_ANY,"Du kontrollierst zwei oder mehr Missionsziele im Niemandsland.","5"]]},
+ {id:"forward",name:"Forward Position",drawn:"In Runde 1 gezogen: Du darfst eine neue Karte ziehen und diese zurückmischen.",s:[[W_ANY,"Du kontrollierst das Heimatziel des Gegners und/oder jedes Erweiterungsziel.","5"]]},
+ {id:"centre",name:"Centre Ground",s:[[W_ANY,"Eigene Einheiten in 3″ zur Spielfeldmitte, keine feindlichen in 3″ (ohne Flieger und battle-shocked Einheiten).","3"],[W_ANY,"Stattdessen: keine feindlichen Einheiten in 6″ zur Mitte.","5"]]},
+ {id:"assassin",name:"Assassination",fix:1,s:[[W_ANYT,"Tactical: Mindestens ein feindliches Charaktermodell wurde in diesem Zug vernichtet, oder alle feindlichen Charaktere sind tot.","5"],[W_ANYT,"Fixed: Je feindliches Charaktermodell, das in diesem Zug vernichtet wurde, +1 VP für jedes davon mit 4+ Wunden.","–","3 je Modell (+1)"]]},
+ {id:"tempting",name:"A Tempting Target",drawn:"Der Gegner wählt ein Missionsziel im Niemandsland (kein Heimatziel) als dein Ziel.",s:[[W_ANY,"Du kontrollierst dieses Ziel.","5"]]},
+ {id:"behind",name:"Behind Enemy Lines",drawn:"In Runde 1 gezogen: Du darfst eine neue Karte ziehen und diese zurückmischen.",s:[[W_ANY,"Je deiner Einheiten (kein Flieger, nicht battle-shocked) vollständig in der gegnerischen Aufstellungszone.","3 je Einheit"]],cap:5},
+ {id:"bringdown",name:"Bring It Down",fix:1,drawn:"Hat der Gegner kein Modell mit 10+ Wunden auf dem Feld, darfst du die Karte abwerfen und neu ziehen.",s:[[W_ANYT,"Je feindliches Modell mit 10+ Wunden, das in diesem Zug vernichtet wurde.","5 je Modell","4 je Modell"]],cap:5},
+ {id:"burden",name:"Burden of Trust",drawn:"Beim Ziehen und zu Beginn deines Zuges: Wähle für jedes Missionsziel eine deiner Einheiten als Wache. Das Ziel bleibt bis zu deinem nächsten Zug bewacht, solange die Einheit in Reichweite ist und du es kontrollierst.",s:[["Ende des gegnerischen Zuges oder Ende von Runde 5","Je Missionsziel, das deine Armee bewacht.","2 je Ziel"]],cap:5}
+];
+const TWISTS=[
+ ["Nowhere to Hide","Geländestücke verlieren die Regel Solid: Man kann durch Lücken hindurchsehen."],
+ ["Mirrored World","Beide Spieler spielen dieselbe Primärmission: Battlefield Dominance, Meatgrinder, Outmanoeuvre, Gather Intel oder Sabotage. Gemeinsam wählen oder W6 würfeln (6 neu würfeln)."],
+ ["Scrambled Communications","Die Spieler tauschen ihre Primärmissionen."],
+ ["Martial Pride","Battleline-Einheiten dürfen nach einem Vormarsch eine Aktion starten und in einem Zug schießen, in dem sie eine Aktion gestartet haben."],
+ ["Ruinscape","Einheiten haben bei normalen Bewegungen und Vormärschen bis zum Ende der Bewegung Mobile."],
+ ["Night Fighting","Einheiten sind für Feinde weiter als 18″ entfernt nicht sichtbar. Indirect-Fire-Waffen dürfen nur Ziele in 18″ angreifen."]
+];
+const DEPLOYS=["Tipping Point","Sweeping Engagement","Search and Destroy","Hammer and Anvil","Dawn of War","Crucible of Battle"];
+const PRIM_BY=(fd,vs)=>PRIM.find(p=>p.fd===fd&&p.vs===vs);
+
+/* ---------- Missionen-Tab ---------- */
+const mState={view:"mine",me:null,vs:"th"};
+function fdOfList(){
+  try{const l=curList();for(const d of (l.dets||[])){const f=D[d]&&D[d].fd;if(!f)continue;const hit=FDS.find(([k,n])=>f.indexOf(n)===0)||FDS.find(([k,n])=>f.includes(n));if(hit)return hit[0];}}catch(_){}
+  return "th";
+}
+function fmtVP(v){if(v==="–")return v;const m=String(v).match(/^([+]?\d+)(.*)$/);return m?`${m[1]} VP${m[2]}`:v;}
+function mRows(rows,sec,fix){
+  return `<ul class="mc-s">${rows.map(r=>{const vp=sec&&fix&&r[3]?r[3]:r[2];
+    return `<li><span class="mc-w">${esc(r[0])}</span><span class="mc-t">${lk((r[1]))}</span><b class="mc-vp">${esc(fmtVP(vp))}</b></li>`;}).join("")}</ul>`;
+}
+function mAct(a){return a?`<div class="mc-act"><p class="mc-k">Aktion · ${esc(a[0])}</p><dl><dt>Start</dt><dd>${esc(a[1])}</dd><dt>Wer</dt><dd>${lk((a[2]))}</dd><dt>Fertig</dt><dd>${esc(a[3])}</dd><dt>Effekt</dt><dd>${lk((a[4]))}</dd></dl></div>`:"";}
+function primCard(m){
+  return `<article class="mcard prim fd-${m.fd}"><header><span class="mc-no">${PRIM.indexOf(m)+1}</span><h3>${esc(m.name)}</h3></header>
+   <p class="mc-type">Primärmission · ${esc(FDN[m.fd])} <span>gegen ${esc(FDN[m.vs])}</span></p>
+   <div class="mc-body">${m.prep?`<p class="mc-prep">${lk((m.prep))}</p>`:""}${mRows(m.s)}${mAct(m.act)}
+   ${m.r5?`<p class="mc-note">Wertungen „Ende deiner Befehlsphase“ zählen in Runde 5 stattdessen am Ende deines Zuges.</p>`:""}</div>
+   <footer><span>max. 15 VP pro Runde · 45 VP gesamt</span><span>Deck 2026-27</span></footer></article>`;
+}
+function secCard(m){
+  const cap=m.cap?`<p class="mc-note">Höchstens ${m.cap} VP pro Wertung.</p>`:"";
+  return `<article class="mcard sec${m.fix?" fix":""}"><header><span class="mc-no">${SEC.indexOf(m)+1}</span><h3>${esc(m.name)}</h3></header>
+   <p class="mc-type">Sekundärmission · ${m.fix?"Fixed oder Tactical":"nur Tactical"}</p>
+   <div class="mc-body">${m.drawn?`<p class="mc-prep"><b>Beim Ziehen:</b> ${lk((m.drawn))}</p>`:""}${m.prep?`<p class="mc-prep">${lk((m.prep))}</p>`:""}
+   ${m.fix&&m.s.some(r=>r[3])?`<p class="mc-k">VP: Tactical / Fixed</p><ul class="mc-s">${m.s.map(r=>`<li><span class="mc-w">${esc(r[0])}</span><span class="mc-t">${lk((r[1]))}</span><b class="mc-vp">${esc(fmtVP(r[2]))} / ${esc(fmtVP(r[3]||r[2]))}</b></li>`).join("")}</ul>`:mRows(m.s,true,false)}
+   ${cap}${mAct(m.act)}</div>
+   <footer><span>${m.fix?"Fixed: bis 20 VP je Karte":"erfüllt → abwerfen"}</span><span>Deck 2026-27</span></footer></article>`;
+}
+function twistCard(t,i){
+  return `<article class="mcard twist"><header><span class="mc-no">${i+1}</span><h3>${esc(t[0])}</h3></header><p class="mc-type">Twist · optional</p><div class="mc-body"><p>${lk((t[1]))}</p></div><footer><span>gilt für beide Spieler</span><span>Deck 2026-27</span></footer></article>`;
+}
+function renderMissions(){
+  if(!mState.me) mState.me=fdOfList();
+  const sel=(id,val)=>`<select id="${id}">${FDS.map(([k,n])=>`<option value="${k}"${k===val?" selected":""}>${esc(n)}</option>`).join("")}</select>`;
+  const chips=[["mine","Meine Primärmission"],["prim","Alle Primär (25)"],["sec","Sekundär (18)"],["twist","Twists"],["how","Ablauf & VP"]]
+    .map(([k,l])=>`<button type="button" class="chip" data-mview="${k}" aria-pressed="${mState.view===k}">${l}</button>`).join("");
+  let h=`<h2 class="sec">Missionen</h2><p class="lead">Alle Karten aus dem Mission Deck 2026-27 der 11. Edition, sinngemäß auf Deutsch. Was du tun musst, wann gewertet wird und wie viele Siegpunkte (VP) es gibt.</p>
+   <div class="chips mchips">${chips}</div>`;
+  if(mState.view==="mine"){
+    const m=PRIM_BY(mState.me,mState.vs);
+    h+=`<div class="rule"><h3>Primärmission finden</h3><p>Jeder wählt verdeckt eine Force Disposition aus seinen Detachments und deckt sie gleichzeitig auf. Deine Karte plus die Wahl des Gegners ergibt deine Primärmission.</p>
+      <div class="mpick"><label>Deine Force Disposition${sel("m-me",mState.me)}</label><label>Gegner${sel("m-vs",mState.vs)}</label></div></div>
+      <div class="mgrid">${primCard(m)}</div>
+      <p class="store">Vorauswahl nach dem Detachment deiner aktiven Armeeliste. Die Zuordnung (welche Mission gegen welche Disposition) bitte einmal mit den gedruckten Karten abgleichen.</p>`;
+  }else if(mState.view==="prim"){
+    FDS.forEach(([k,n])=>{h+=`<h2 class="sec">${esc(n)}</h2><div class="mgrid">${PRIM.filter(m=>m.fd===k).map(primCard).join("")}</div>`;});
+  }else if(mState.view==="sec"){
+    h+=`<p class="lead">Nur vier Karten sind als Fixed wählbar (blau markiert): A Grievous Blow, Engage on All Fronts, Assassination und Bring It Down.</p><div class="mgrid">${SEC.map(secCard).join("")}</div>`;
+  }else if(mState.view==="twist"){
+    h+=`<div class="mgrid">${TWISTS.map(twistCard).join("")}</div><div class="rule"><h3>Aufstellungen</h3><p>${DEPLOYS.map(esc).join(" · ")}</p><p class="store">Zonen und Missionsziele stehen auf den Aufstellungskarten selbst.</p></div>`;
+  }else{
+    const ab=k=>({th:"T&H",pf:"PtF",di:"Disr.",re:"Recon",pa:"Prio."})[k];
+    h+=`<div class="rule"><h3>Ablauf</h3><ol class="mhow">
+      <li><b>Force Disposition:</b> Jeder wählt verdeckt eine Disposition, die seine Detachments erlauben, beide decken gleichzeitig auf. Daraus ergibt sich die Primärmission (Tabelle unten). Wählen beide dieselbe, spielen beide dieselbe Mission.</li>
+      <li><b>Sekundär: Fixed oder Tactical.</b> Fixed: zwei der vier Fixed-Karten offen auswählen, sie gelten die ganze Schlacht und werden nie abgeworfen. Tactical: Stapel mischen, zu Beginn deiner Befehlsphase auf zwei aktive Karten auffüllen.</li>
+      <li><b>Tactical-Regeln:</b> 1× pro Schlacht am Ende deiner Befehlsphase 1 CP zahlen, eine aktive Karte abwerfen und neu ziehen. Erfüllte Karten am Zugende werten und abwerfen. In deinem Zug darfst du nach dem Werten beliebig viele aktive Karten für je 1 CP abwerfen (ohne VP).</li>
+      <li><b>Werten:</b> Am Ende jedes Zuges zuerst der aktive Spieler.</li></ol></div>
+     <div class="rule"><h3>Siegpunkte</h3><ul><li>Primärmission: höchstens 15 VP pro Runde, 45 VP insgesamt. Wertungen „Spielende“ zählen nicht zum Rundenlimit.</li><li>Sekundärmissionen: höchstens 15 VP pro Runde, 45 VP insgesamt, eine Fixed-Karte bringt höchstens 20 VP.</li><li>Battle Ready: 10 VP für eine bemalte Armee.</li><li>Wer am Ende mehr VP hat, gewinnt. Gleichstand ist ein Unentschieden.</li></ul></div>
+     <div class="rule"><h3>Begriffe</h3><ul><li><b>Heimatziel:</b> dein eigenes Missionsziel, auf der Aufstellungskarte markiert.</li><li><b>Zentrale Missionsziele:</b> in der Spielfeldmitte.</li><li><b>Erweiterungsziele:</b> mit eigenem Symbol auf der Aufstellungskarte.</li><li><b>Territorium:</b> die Spielfeldhälfte mit deiner Aufstellungszone.</li><li><b>Niemandsland:</b> alles außerhalb beider Aufstellungszonen.</li><li><b>Operationsmarker:</b> legen Aktionen und manche Primärmissionen. Entfernt werden sie nur, wenn eine Karte das sagt.</li><li><b>Aktion:</b> eine Einheit startet sie in der Phase, die auf der Karte steht. Wann sie fertig ist und was sie bewirkt, steht ebenfalls auf der Karte.</li></ul></div>
+     <div class="rule"><h3>Wer spielt welche Primärmission?</h3><div class="mtab"><table><thead><tr><th>Du \\ Gegner</th>${FDS.map(([k])=>`<th>${ab(k)}</th>`).join("")}</tr></thead><tbody>
+      ${FDS.map(([k,n])=>`<tr><th>${esc(n)}</th>${FDS.map(([v])=>`<td>${esc(PRIM_BY(k,v).name)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+  }
+  $("#p-missionen").innerHTML=h;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mview]");if(!b)return;mState.view=b.dataset.mview;renderMissions();});
+document.addEventListener("change",e=>{if(e.target.id==="m-me"){mState.me=e.target.value;renderMissions();}else if(e.target.id==="m-vs"){mState.vs=e.target.value;renderMissions();}});
+
+/* =========================================================
    TABS
    ========================================================= */
-const TABS=["einheiten","armee","spiel","stratagems","regeln","begriffe"];
+const TABS=["einheiten","armee","spiel","missionen","stratagems","regeln","begriffe"];
 const rendered={};
 function showTab(id){
   if(!TABS.includes(id)) id="einheiten";
   TABS.forEach(t=>{$("#p-"+t).hidden=t!==id;$("#t-"+t).setAttribute("aria-selected",t===id);});
-  if(id==="armee"||id==="spiel"||!rendered[id]){({einheiten:renderUnits,armee:renderArmy,spiel:renderPlay,stratagems:renderStrats,regeln:renderRules,begriffe:renderGloss})[id]();rendered[id]=1;}
+  if(id==="armee"||id==="spiel"||!rendered[id]){({einheiten:renderUnits,armee:renderArmy,spiel:renderPlay,missionen:renderMissions,stratagems:renderStrats,regeln:renderRules,begriffe:renderGloss})[id]();rendered[id]=1;}
   try{history.replaceState(null,"","#"+id);}catch(_){}
   window.scrollTo({top:0});
 }
